@@ -151,7 +151,7 @@
       <li><b>Perception.</b> OpenAI Structured Outputs return objects (type, colour, make, count, activity, confidence) and a caption, at temperature 0, cached by SHA-256. Offline fallback: a keyword parser for text frames and OpenCV colour blobs for video.</li>
       <li><b>Entity tracker.</b> Site memory for the day: the same vehicle across patrols, visit counts, dwell time, “possibly same” links.</li>
       <li><b>Rules engine.</b> rules.yaml decides every alert (the LLM never does), with severity, cooldown, recommended action and a trace you can open with “Why this alert?”. Operator feedback is remembered.</li>
-      <li><b>Index + Q&amp;A.</b> SQLite with full-text search and embeddings; summaries from 5-minute windows up to the whole day; a tool-calling analyst that cites frame IDs.</li>
+      <li><b>Index + Q&A.</b> SQLite with full-text search and embeddings; summaries from 5-minute windows up to the whole day; a tool-calling analyst that cites frame IDs.</li>
     </ol>
     <p class="text-slate-400" id="howFoot"></p>
   </section>
@@ -171,7 +171,7 @@
 <script>
 //  helpers
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
 const T = ts => new Date(ts).getTime();
 const hm = ts => ts ? String(ts).slice(11, 16) : '–';
 const DAY0 = T('2026-12-12T06:00:00');
@@ -192,7 +192,6 @@ const A = {
     this.renderFeed(); this.renderLog(); this.renderEntities(); this.fillSelects(); this.renderExamples();
     this.frameRows(S.frames.filter(f => f.is_keyframe).slice(0, 60), 'Showing the first 60 keyframes. Use the filters above.');
     this.renderPresets(); this.chatAdd('bot', 'Ask me about the day. Every answer cites the frames it comes from, like <span class="cite">[V02a-F007 12:00]</span>.');
-    //$('howFoot').textContent = `Database seeded at ${S.ov.seeded_at}. Perception backends used today: ${JSON.stringify((S.ov.perception_stats||{}).calls||{})}`;
     Promise.all(['/api/evaluation','/api/benchmark','/api/tests'].map(getJSON)).then(([ev, b, t]) => {
       S.ev = ev || {}; S.bench = b || {}; S.tests = t; this.renderExp(); this.renderTests(); this.renderScale(); });
   },
