@@ -3,7 +3,7 @@
 # of the origin point below. The zone resolver turns GPS + gimbal angles into a
 # point on this grid and looks up which zone polygon contains it.
 
-site_name: "FlytBase Demo Warehouse, Pune"
+site_name: "Monitored property"
 origin: {lat: 18.520400, lon: 73.856700}   # grid point (0, 0)
 timezone: "Asia/Kolkata"                     # all timestamps are site-local
 

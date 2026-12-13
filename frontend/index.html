@@ -169,7 +169,7 @@
 </div>
 
 <script>
-// ---------------------------------------------------------------- helpers
+//  helpers
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T = ts => new Date(ts).getTime();
@@ -192,12 +192,12 @@ const A = {
     this.renderFeed(); this.renderLog(); this.renderEntities(); this.fillSelects(); this.renderExamples();
     this.frameRows(S.frames.filter(f => f.is_keyframe).slice(0, 60), 'Showing the first 60 keyframes. Use the filters above.');
     this.renderPresets(); this.chatAdd('bot', 'Ask me about the day. Every answer cites the frames it comes from, like <span class="cite">[V02a-F007 12:00]</span>.');
-    $('howFoot').textContent = `Database seeded at ${S.ov.seeded_at}. Perception backends used today: ${JSON.stringify((S.ov.perception_stats||{}).calls||{})}`;
+    //$('howFoot').textContent = `Database seeded at ${S.ov.seeded_at}. Perception backends used today: ${JSON.stringify((S.ov.perception_stats||{}).calls||{})}`;
     Promise.all(['/api/evaluation','/api/benchmark','/api/tests'].map(getJSON)).then(([ev, b, t]) => {
       S.ev = ev || {}; S.bench = b || {}; S.tests = t; this.renderExp(); this.renderTests(); this.renderScale(); });
   },
 
-  // ---------------------------------------------------------------- generic
+  // generic
   zl(z) { const zs = this.S.ov.site?.zones || {}; return zs[z] ? zs[z].label : (z || 'unknown'); },
   pct(ms) { return Math.max(0, Math.min(100, (ms - DAY0) / 864000)); },
   fmtFull(ms) { const d = new Date(ms); return d.toDateString().slice(4, 10) + ' ' + d.toTimeString().slice(0, 8); },
@@ -215,7 +215,7 @@ const A = {
   },
   renderHeader() {
     const ov = this.S.ov, [m, cls] = this.mode();
-    $('subtitle').textContent = `${ov.site.site_name} · operations day ${ov.ops_day} 06:00 → 06:00`;
+    $('subtitle').textContent = `operations day ${ov.ops_day} 06:00 → 06:00`;
     $('modeBadges').innerHTML = `<span class="px-2 py-1 rounded border border-[#263241] ${cls}">${m}</span>
       <span class="px-2 py-1 rounded border border-[#263241] text-slate-400 hidden md:inline">vision: ${esc(ov.models.vision)} · chat: ${esc(ov.models.chat)}</span>`;
   },
@@ -223,16 +223,20 @@ const A = {
     const ov = this.S.ov, sev = ov.alerts_by_severity || {}, g = ov.gate_stats || {};
     const tile = (v, l, c = '') => `<div class="tile"><div class="text-2xl font-semibold mono ${c}">${v}</div><div class="text-[11px] text-slate-400">${l}</div></div>`;
     $('banner').innerHTML = `<div class="space-y-2">
-      <div class="panel-h">Day summary <span class="normal-case tracking-normal text-slate-500">${ov.day_summary_llm ? '(' + esc(ov.models.chat) + ')' : '(deterministic template)'}</span></div>
+      <div class="panel-h">Day summary</div>
       <p class="text-[15px] leading-relaxed">${esc(ov.day_summary_llm || ov.day_summary)}</p>
-      <div class="panel-h pt-1">Video clip in one sentence <span class="normal-case tracking-normal text-slate-500">${ov.clip_summary_llm ? '(' + esc(ov.models.chat) + ')' : '(deterministic, from OpenCV detections)'}</span></div>
+      <div class="panel-h pt-1">Video clip in one sentence</div>
       <p class="text-sm text-slate-300">${esc(ov.clip_summary_llm || ov.clip_summary)}</p></div>
+      // <div class="panel-h">Day summary <span class="normal-case tracking-normal text-slate-500">${ov.day_summary_llm ? '(' + esc(ov.models.chat) + ')' : '(deterministic template)'}</span></div>
+      //<p class="text-[15px] leading-relaxed">${esc(ov.day_summary_llm || ov.day_summary)}</p>
+      // <div class="panel-h pt-1">Video clip in one sentence <span class="normal-case tracking-normal text-slate-500">${ov.clip_summary_llm ? '(' + esc(ov.models.chat) + ')' : '(deterministic, from OpenCV detections)'}</span></div>
+      // <p class="text-sm text-slate-300">${esc(ov.clip_summary_llm || ov.clip_summary)}</p></div>
       <div class="grid grid-cols-3 gap-2 content-start lg:min-w-[340px]">
         ${['CRITICAL','HIGH','WARN'].map(s => `<div class="tile sev-${s}"><div class="text-2xl font-semibold sev-text mono">${sev[s] || 0}</div><div class="text-[11px] text-slate-400">${s.toLowerCase()} alerts</div></div>`).join('')}
         ${tile(this.S.entities.length, 'entities tracked')}${tile(ov.n_frames, 'frames indexed')}${tile((g.skipped_pct || 0) + '%', 'AI calls skipped by gate', 'text-cyan-300')}</div>`;
   },
 
-  // ---------------------------------------------------------------- timeline + current frame + map
+  // timeline + current frame + map
   renderTimeline() {
     const S = this.S;
     const vids = (S.ov.videos || []).map(v => `<div class="absolute top-6 h-2 rounded bg-slate-500/50" title="${esc(v.title)}"
@@ -299,7 +303,7 @@ const A = {
     $('droneInfo').textContent = d ? `battery ${d.battery}% · alt ${d.alt} m${d.gps_ok === 0 ? ' · GPS LOST' : ''}` : 'drone docked / no telemetry at this time';
   },
 
-  // ---------------------------------------------------------------- feed, log, drawer
+  // feed, log, drawer
   statusCls(s) { return {OPEN:'bg-slate-500/20 text-slate-300', CONFIRMED:'bg-red-500/20 text-red-300', FALSE_POSITIVE:'bg-emerald-500/20 text-emerald-300'}[s] || ''; },
   renderFeed() {
     const S = this.S, f = $('alertFilter').value;
@@ -361,7 +365,7 @@ const A = {
   },
   closeModal() { $('modal').classList.add('hidden'); },
 
-  // ---------------------------------------------------------------- replay over SSE
+  // replay over SSE
   toggleReplay() {
     const S = this.S;
     if (S.replaying) { S.es && S.es.close(); this.endReplay(); return; }
@@ -377,7 +381,7 @@ const A = {
   },
   endReplay() { this.S.replaying = false; $('replayBtn').textContent = '▶ Replay the day'; $('replayFlag').classList.add('hidden'); this.renderFeed(); this.renderLog(); },
 
-  // ---------------------------------------------------------------- injector
+  //  injector
   fillSelects() {
     const opts = Object.entries(this.S.ov.site.zones).map(([id, z]) => `<option value="${id}">${esc(z.label)}</option>`).join('');
     $('injZone').innerHTML = opts; $('fZone').innerHTML = '<option value="">any zone</option>' + opts;
@@ -409,7 +413,7 @@ const A = {
     } finally { $('injBtn').disabled = false; $('injBtn').textContent = 'Run'; }
   },
 
-  // ---------------------------------------------------------------- entities
+  //  entities
   renderEntities() {
     const icon = {person:'🧍', vehicle:'🚙', animal:'🐕'};
     $('entities').innerHTML = this.S.entities.map(e => {
@@ -426,7 +430,7 @@ const A = {
         <div class="text-[11px] text-slate-500">${e.n_frames} frames · first seen ${hm(e.first_seen)}</div></div>`; }).join('');
   },
 
-  // ---------------------------------------------------------------- frame index
+  //  frame index
   useFex(i) { const x = this._fex[i][1]; $('fFrom').value = x.from || ''; $('fTo').value = x.to || ''; $('fObj').value = x.obj || ''; $('fZone').value = x.zone || ''; $('fQ').value = x.q || ''; $('fKey').checked = false; this.frameQuery(); },
   toIso(h, end) {
     if (!h) return ''; const [hh, mm] = h.split(':').map(Number); const d = new Date(DAY0); d.setHours(hh, mm || 0, end ? 59 : 0, 0); if (hh < 6) d.setDate(d.getDate() + 1);
@@ -452,7 +456,7 @@ const A = {
       <td class="text-xs mono text-slate-400">${esc(f.backend || '')}</td></tr>`).join('') || '<tr><td colspan="6" class="text-slate-500">Not found in the index.</td></tr>';
   },
 
-  // ---------------------------------------------------------------- chat
+  // chat
   renderPresets() { $('presets').innerHTML = (this.S.ov.presets || []).map((p, i) => `<button onclick="A.askPreset(${i})" class="block w-full text-left text-sm px-3 py-2 rounded border border-[#263241] hover:border-cyan-700">${esc(p)}</button>`).join(''); },
   askPreset(i) { $('q').value = this.S.ov.presets[i]; this.ask(); },
   render(s) { return esc(s).replace(/\[((?:V|P|INJ)[\w-]*-F\d+) (\d\d:\d\d)\]/g, (m, id, t) => `<button class="cite" onclick="A.openFrame('${id}')">[${id} ${t}]</button>`); },
@@ -469,7 +473,7 @@ const A = {
     this.chatAdd('bot', this.render(r.answer || r.error), `answered by: ${r.backend}${r.tools && r.tools.length ? ' · tools: ' + r.tools.map(t => t.tool).join(', ') : ''}${r.note ? ' · ' + r.note : ''}`);
   },
 
-  // ---------------------------------------------------------------- experiments, tests, scale
+  //  experiments, tests, scale
   renderExp() {
     const ev = this.S.ev; if (!ev.main) return;
     const m = ev.main, x = ev.experiments;
