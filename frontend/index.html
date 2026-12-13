@@ -227,10 +227,6 @@ const A = {
       <p class="text-[15px] leading-relaxed">${esc(ov.day_summary_llm || ov.day_summary)}</p>
       <div class="panel-h pt-1">Video clip in one sentence</div>
       <p class="text-sm text-slate-300">${esc(ov.clip_summary_llm || ov.clip_summary)}</p></div>
-      // <div class="panel-h">Day summary <span class="normal-case tracking-normal text-slate-500">${ov.day_summary_llm ? '(' + esc(ov.models.chat) + ')' : '(deterministic template)'}</span></div>
-      //<p class="text-[15px] leading-relaxed">${esc(ov.day_summary_llm || ov.day_summary)}</p>
-      // <div class="panel-h pt-1">Video clip in one sentence <span class="normal-case tracking-normal text-slate-500">${ov.clip_summary_llm ? '(' + esc(ov.models.chat) + ')' : '(deterministic, from OpenCV detections)'}</span></div>
-      // <p class="text-sm text-slate-300">${esc(ov.clip_summary_llm || ov.clip_summary)}</p></div>
       <div class="grid grid-cols-3 gap-2 content-start lg:min-w-[340px]">
         ${['CRITICAL','HIGH','WARN'].map(s => `<div class="tile sev-${s}"><div class="text-2xl font-semibold sev-text mono">${sev[s] || 0}</div><div class="text-[11px] text-slate-400">${s.toLowerCase()} alerts</div></div>`).join('')}
         ${tile(this.S.entities.length, 'entities tracked')}${tile(ov.n_frames, 'frames indexed')}${tile((g.skipped_pct || 0) + '%', 'AI calls skipped by gate', 'text-cyan-300')}</div>`;
