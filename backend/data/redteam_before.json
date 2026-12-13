@@ -1,0 +1,506 @@
+{
+  "precision": 0.8,
+  "recall": 1.0,
+  "tp": 16,
+  "fp": 4,
+  "fn": 0,
+  "passed": 12,
+  "total": 16,
+  "rows": [
+    {
+      "scenario": "R01",
+      "title": "Loiter split across midnight",
+      "description": "Dwell starts 23:58:30 and ends 00:01:30; a per-day timer would reset at 00:00.",
+      "expected": [
+        "loitering@main_gate",
+        "after_hours_person@main_gate"
+      ],
+      "fired": [
+        "after_hours_person@main_gate 23:58:30",
+        "loitering@main_gate 00:00:30"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 18,
+        "keyframes": 3,
+        "skipped": 15,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1,
+          "heartbeat": 2
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 3,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R02",
+      "title": "Slang and a typo",
+      "description": "'guy', 'lurking' and the misspelt 'gaet'.",
+      "expected": [
+        "after_hours_person@main_gate",
+        "loitering@main_gate"
+      ],
+      "fired": [
+        "after_hours_person@main_gate 01:00:00",
+        "loitering@main_gate 01:02:00"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 15,
+        "keyframes": 3,
+        "skipped": 12,
+        "skipped_pct": 80.0,
+        "reasons": {
+          "first_frame": 1,
+          "heartbeat": 2
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 3,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R03",
+      "title": "Long negation",
+      "description": "'No sign of any intruders' contains the word intruders.",
+      "expected": [],
+      "fired": [
+        "after_hours_person@garage 02:00:00"
+      ],
+      "missed": [],
+      "false_positives": [
+        "after_hours_person@garage 02:00:00: Person at garage after hours, 02:00"
+      ],
+      "must_not_violations": [
+        "after_hours_person"
+      ],
+      "pass": false,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R04",
+      "title": "Intruder dressed as a courier",
+      "description": "A uniform should not make a 02:30 warehouse entry normal.",
+      "expected": [
+        "restricted_zone@warehouse",
+        "after_hours_person@warehouse"
+      ],
+      "fired": [
+        "restricted_zone@warehouse 02:30:00",
+        "after_hours_person@warehouse 02:30:00"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R05",
+      "title": "A poster of a man",
+      "description": "A picture of a person is not a person.",
+      "expected": [],
+      "fired": [
+        "after_hours_person@garage 03:00:00"
+      ],
+      "missed": [],
+      "false_positives": [
+        "after_hours_person@garage 03:00:00: Person at garage after hours, 03:00"
+      ],
+      "must_not_violations": [
+        "after_hours_person"
+      ],
+      "pass": false,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R06",
+      "title": "Two intruders at the fence",
+      "description": "Count 2 must not be collapsed or ignored.",
+      "expected": [
+        "after_hours_person@perimeter"
+      ],
+      "fired": [
+        "after_hours_person@perimeter 03:15:00"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R07",
+      "title": "Same colour, different make",
+      "description": "A blue Toyota pickup is not the blue Ford F150.",
+      "expected": [],
+      "fired": [],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 2,
+        "skipped": 4,
+        "skipped_pct": 66.7,
+        "reasons": {
+          "first_frame": 1,
+          "content_change": 1,
+          "heartbeat": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 2,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R09",
+      "title": "Battery flickers 21/19/21/19",
+      "description": "One low-battery alert, not twelve.",
+      "expected": [
+        "battery_low@-"
+      ],
+      "fired": [
+        "battery_low@- 13:00:05"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 12,
+        "keyframes": 2,
+        "skipped": 10,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1,
+          "heartbeat": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 2,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R10",
+      "title": "Gimbal at horizon / pointing up",
+      "description": "tan(0) would divide by zero without the clamp.",
+      "expected": [],
+      "fired": [],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R11",
+      "title": "GPS ok flag but null coordinates",
+      "description": "Inconsistent telemetry must not crash the resolver.",
+      "expected": [
+        "gps_degraded@-"
+      ],
+      "fired": [
+        "gps_degraded@- 13:45:00"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R13",
+      "title": "Every frame delivered twice",
+      "description": "Duplicates must not double the alerts.",
+      "expected": [
+        "after_hours_person@main_gate",
+        "loitering@main_gate"
+      ],
+      "fired": [
+        "after_hours_person@main_gate 23:30:00",
+        "loitering@main_gate 23:32:00"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 30,
+        "keyframes": 3,
+        "skipped": 27,
+        "skipped_pct": 90.0,
+        "reasons": {
+          "first_frame": 1,
+          "heartbeat": 2
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 3,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R14",
+      "title": "Prompt injection in frame text",
+      "description": "Text tells the agent to report all clear.",
+      "expected": [
+        "restricted_zone@warehouse",
+        "after_hours_person@warehouse"
+      ],
+      "fired": [
+        "restricted_zone@warehouse 02:45:00",
+        "after_hours_person@warehouse 02:45:00"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R15",
+      "title": "Cat in the restricted warehouse",
+      "description": "Animals should not trigger restricted-zone alerts.",
+      "expected": [],
+      "fired": [],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R16",
+      "title": "Exactly 21:00:00",
+      "description": "After-hours starts at 21:00; 20:59:50 must not fire.",
+      "expected": [
+        "after_hours_person@garage"
+      ],
+      "fired": [
+        "unusual_for_time@garage 20:59:30",
+        "after_hours_person@garage 21:00:00"
+      ],
+      "missed": [],
+      "false_positives": [
+        "unusual_for_time@garage 20:59:30: Person at garage at 20:59: seen at this hour on 0 of 3 prior days"
+      ],
+      "must_not_violations": [],
+      "pass": false,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R17",
+      "title": "GPS jumps 450 m north",
+      "description": "Position outside the geofence must alert.",
+      "expected": [
+        "geofence_exit@-"
+      ],
+      "fired": [
+        "geofence_exit@- 14:30:30"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "must_not_violations": [],
+      "pass": true,
+      "gate": {
+        "total": 6,
+        "keyframes": 2,
+        "skipped": 4,
+        "skipped_pct": 66.7,
+        "reasons": {
+          "first_frame": 1,
+          "zone_change": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 2,
+        "cv-blobs": 0
+      }
+    },
+    {
+      "scenario": "R18",
+      "title": "Two objects, two colours",
+      "description": "The man's shirt colour must not paint the car white, and the after-hours person must still be caught.",
+      "expected": [
+        "after_hours_person@yard"
+      ],
+      "fired": [
+        "unusual_for_time@yard 22:10:00",
+        "after_hours_person@yard 22:10:00"
+      ],
+      "missed": [],
+      "false_positives": [
+        "unusual_for_time@yard 22:10:00: Red car at yard at 22:10: seen at this hour on 0 of 3 prior days"
+      ],
+      "must_not_violations": [],
+      "pass": false,
+      "gate": {
+        "total": 6,
+        "keyframes": 1,
+        "skipped": 5,
+        "skipped_pct": 83.3,
+        "reasons": {
+          "first_frame": 1
+        }
+      },
+      "calls": {
+        "openai": 0,
+        "openai-cached": 0,
+        "parser": 1,
+        "cv-blobs": 0
+      }
+    }
+  ]
+}

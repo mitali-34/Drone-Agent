@@ -1,0 +1,48 @@
+# The property the drone patrols.
+# Zones are drawn in metres on a flat local grid: x = metres east, y = metres north
+# of the origin point below. The zone resolver turns GPS + gimbal angles into a
+# point on this grid and looks up which zone polygon contains it.
+
+site_name: "FlytBase Demo Warehouse, Pune"
+origin: {lat: 18.520400, lon: 73.856700}   # grid point (0, 0)
+timezone: "Asia/Kolkata"                     # all timestamps are site-local
+
+max_altitude_m: 120          # legal ceiling for the patrol
+geofence: [[-60, -60], [260, -60], [260, 210], [-60, 210]]   # property + 60 m buffer
+dock: {x: 15, y: 62}
+
+business_hours: {start: "08:00", end: "20:00"}
+after_hours:    {start: "21:00", end: "06:00"}   # wraps past midnight on purpose
+
+zones:
+  main_gate:  {label: "main gate",  polygon: [[0, 0], [30, 0], [30, 25], [0, 25]]}
+  driveway:   {label: "driveway",   polygon: [[30, 0], [90, 0], [90, 25], [30, 25]]}
+  garage:     {label: "garage",     polygon: [[90, 0], [130, 0], [130, 40], [90, 40]]}
+  parking:    {label: "parking",    polygon: [[30, 25], [90, 25], [90, 70], [30, 70]]}
+  dock:       {label: "drone dock", polygon: [[0, 25], [30, 25], [30, 70], [0, 70]]}
+  warehouse:  {label: "warehouse",  polygon: [[130, 0], [200, 0], [200, 80], [130, 80]], restricted: true}
+  yard:       {label: "yard",       polygon: [[0, 70], [130, 70], [130, 110], [0, 110]]}
+  perimeter:  {label: "north fence", polygon: [[0, 110], [200, 110], [200, 150], [0, 150]]}
+
+# Zones that touch each other. Used by the entity tracker: moving from one zone
+# to a neighbour is normal continuity, jumping across the site is suspicious.
+adjacency:
+  main_gate: [driveway, dock]
+  driveway: [main_gate, garage, parking]
+  garage: [driveway, warehouse, parking]
+  parking: [driveway, dock, yard, garage]
+  dock: [main_gate, parking, yard]
+  warehouse: [garage, yard, perimeter]
+  yard: [dock, parking, warehouse, perimeter]
+  perimeter: [yard, warehouse]
+
+# Words that a frame description might use for each zone.
+zone_aliases:
+  main_gate: ["main gate", "front gate", "gate", "entrance"]
+  driveway: ["driveway", "drive way", "access road"]
+  garage: ["garage"]
+  parking: ["parking", "car park", "parking lot"]
+  dock: ["dock", "drone dock"]
+  warehouse: ["warehouse", "loading bay", "storage building"]
+  yard: ["yard", "lawn", "courtyard"]
+  perimeter: ["north fence", "fence", "perimeter", "boundary wall"]

@@ -1,0 +1,8 @@
+# Versions tested in the build workspace (Python 3.13).
+starlette>=0.46        # web framework (FastAPI is built on it; see docs/DECISIONS.md D2)
+uvicorn>=0.30
+pydantic>=2.7
+PyYAML>=6.0
+numpy>=1.26
+opencv-python-headless>=4.9
+pytest>=8.0

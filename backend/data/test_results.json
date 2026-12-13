@@ -1,0 +1,133 @@
+{
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "test_s1_alert_raised_at_midnight",
+      "seconds": 0.107,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s2_truck_logged_correctly_and_repeat_visit",
+      "seconds": 0.007,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s3_delivery_van_no_alert",
+      "seconds": 0.003,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s4_stray_animal_no_alert",
+      "seconds": 0.003,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s5_intruder_and_low_battery",
+      "seconds": 0.004,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s6_gps_dropout_and_gap",
+      "seconds": 0.003,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s7_telemetry_vs_vision_conflict",
+      "seconds": 0.002,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s8_empty_video_does_not_crash",
+      "seconds": 0.0,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s9_unusual_for_time_from_baseline",
+      "seconds": 0.002,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s10_geofence_exit",
+      "seconds": 0.001,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_s11_daytime_restricted_warehouse",
+      "seconds": 0.003,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_after_hours_window_wraps_midnight",
+      "seconds": 0.004,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_dwell_continues_across_2359_to_0000",
+      "seconds": 0.006,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_no_duplicate_alerts",
+      "seconds": 0.031,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_skipped_frames_still_indexed_and_advance_dwell",
+      "seconds": 0.011,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_gate_off_processes_every_frame",
+      "seconds": 0.007,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_zone_resolver_handles_horizon_and_null_gps",
+      "seconds": 0.0,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_parser_reads_frame_descriptions",
+      "seconds": 0.0,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_stateless_tracker_misses_repeat_vehicle",
+      "seconds": 0.006,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_redteam_cases_pass",
+      "seconds": 0.022,
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_qa_says_not_found_instead_of_guessing",
+      "seconds": 2.766,
+      "status": "passed",
+      "message": ""
+    }
+  ]
+}

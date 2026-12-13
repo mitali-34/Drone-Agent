@@ -1,0 +1,21 @@
+// Compiles the Tailwind classes used in frontend/index.html into frontend/app.css.
+// Only needed when you change classes. Usage: node tools/build_css.mjs
+import { compile } from 'tailwindcss';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const twDir = path.dirname(require.resolve('tailwindcss/package.json'));
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const html = fs.readFileSync(path.join(root, 'frontend/index.html'), 'utf8');
+const candidates = new Set(html.match(/[A-Za-z0-9_\-:\/\.\[\]#%(),!>=]+/g));
+const compiler = await compile('@import "tailwindcss";', {
+  base: twDir,
+  loadStylesheet: async (id, base) => {
+    const file = id === 'tailwindcss' ? path.join(twDir, 'index.css') : path.resolve(twDir, id.replace(/^tailwindcss\//, ''));
+    return { path: file, base: path.dirname(file), content: fs.readFileSync(file, 'utf8') };
+  },
+});
+const css = compiler.build([...candidates]);
+fs.writeFileSync(path.join(root, 'frontend/app.css'), css);
+console.log('wrote frontend/app.css', css.length, 'bytes');

@@ -1,0 +1,96 @@
+# Alert rules. The LLM never decides whether an alert fires: perception only
+# describes the frame, and these rules decide. Each rule has its thresholds,
+# severity, cooldown (to stop duplicate alerts) and a recommended action.
+#
+# Severity levels: INFO < WARN < HIGH < CRITICAL
+# cooldown_s: the same (rule, entity, zone) will not alert again within this time.
+# suppressed_by: skip this rule for an entity that already has one of these alerts.
+
+rules:
+  loitering:
+    applies_to: [person]
+    min_dwell_s: 120
+    severity: HIGH
+    severity_after_hours: CRITICAL
+    cooldown_s: 900
+    suppressed_by: [restricted_zone]
+    action: "Send a guard to check on the person; keep the drone on target."
+    why: "A person has stayed in one zone longer than the loitering limit."
+
+  after_hours_person:
+    applies_to: [person]
+    severity: HIGH
+    cooldown_s: 1800
+    action: "Verify identity against the staff roster; send a guard if unknown."
+    why: "A person was seen during after-hours, when the site should be empty."
+
+  restricted_zone:
+    applies_to: [person, vehicle]
+    severity: CRITICAL
+    severity_business_hours: HIGH
+    cooldown_s: 1800
+    action: "Dispatch security to the restricted zone now and notify the site manager."
+    why: "Someone entered a zone marked restricted in site.yaml."
+
+  repeat_vehicle:
+    applies_to: [vehicle]
+    min_visits: 2
+    severity: INFO
+    cooldown_s: 3600
+    action: "No action needed; check against expected visitors if unfamiliar."
+    why: "The same vehicle came back after leaving the site earlier today."
+
+  unusual_for_time:
+    applies_to: [person, vehicle]
+    min_rarity: 0.9          # 1.0 = never seen in this zone at this hour on prior days
+    hour_window: 1           # compare against +/- 1 hour on prior days
+    only_if_no_other_alert: true
+    severity: WARN
+    cooldown_s: 3600
+    action: "Review the frames; confirm whether this activity was expected."
+    why: "This kind of object is rarely or never seen in this zone at this hour."
+
+  battery_low:
+    threshold_pct: 20
+    severity: WARN
+    cooldown_s: 3600
+    action: "Plan return to dock after the current task."
+    why: "Drone battery dropped below the low threshold."
+
+  battery_critical:
+    threshold_pct: 10
+    severity: CRITICAL
+    cooldown_s: 3600
+    action: "Return to dock now; hand over tracking to a guard or fixed camera."
+    why: "Drone battery is critically low; it may not make it back to the dock."
+
+  altitude_breach:
+    severity: HIGH
+    cooldown_s: 600
+    action: "Descend below the legal ceiling immediately."
+    why: "The drone flew above the site's maximum allowed altitude."
+
+  geofence_exit:
+    severity: HIGH
+    cooldown_s: 600
+    action: "Return inside the geofence; check for GPS drift or wind."
+    why: "The drone's position is outside the property geofence."
+
+  telemetry_gap:
+    max_gap_s: 15
+    severity: WARN
+    cooldown_s: 600
+    action: "Check the radio link; trust the video less until telemetry returns."
+    why: "No telemetry arrived for longer than the allowed gap."
+
+  gps_degraded:
+    severity: WARN
+    cooldown_s: 600
+    action: "Hold position; zones are estimated from the last good fix."
+    why: "The GPS reported no fix, so the drone's position is uncertain."
+
+  telemetry_vision_conflict:
+    severity: WARN
+    cooldown_s: 900
+    action: "Check the camera and gimbal calibration; trusting telemetry for the zone."
+    why: "The video says one place but the camera footprint points at another."
